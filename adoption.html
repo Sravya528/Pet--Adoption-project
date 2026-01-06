@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Pets | Paws & Homes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #ff7e5f;
+            --accent: #6bbf8c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f5f7fa;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        .main-header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .favorites-link {
+            position: relative;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .favorites-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hero Section */
+        .adoption-hero {
+            background: linear-gradient(rgba(74, 111, 165, 0.9), rgba(74, 111, 165, 0.8)), url('https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* Search and Filter */
+        .search-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        select, input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            align-self: flex-end;
+        }
+        
+        .search-btn:hover {
+            background-color: #ff6b4a;
+        }
+        
+        /* Pets Grid */
+        .pets-section {
+            padding-bottom: 60px;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .pet-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pet-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .pet-info {
+            padding: 20px;
+        }
+        
+        .pet-name {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .pet-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--gray);
+            flex-wrap: wrap;
+        }
+        
+        .pet-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .pet-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .pet-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .btn-adopt {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-adopt:hover {
+            background-color: #5aa877;
+        }
+        
+        .btn-favorite {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            border: 1px solid #ddd;
+        }
+        
+        .btn-favorite:hover {
+            background-color: #e9ecef;
+        }
+        
+        /* Adopted Pets Section */
+        .adopted-pets-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .adopted-pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .adopted-pet-card {
+            text-align: center;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .adopted-pet-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .adopted-pet-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 4px solid var(--accent);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .page-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            background-color: white;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .page-link:hover, .page-link.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Modal Styles for Adoption Process */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .owner-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .owner-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .adoption-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .adoption-form input, .adoption-form textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .adoption-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .submit-adoption {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 20px;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-link {
+                padding: 12px 0;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .pets-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .adopted-pets-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .owner-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .pets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .adopted-pets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Paws & Homes</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="adoption.html" class="nav-link active">Adopt</a></li>
+                    <li><a href="favorites.html" class="nav-link">Favorites</a></li>
+                    <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <a href="favorites.html" class="favorites-link">
+                    <i class="fas fa-heart"></i>
+                    <span>Favorites</span>
+                    <span class="favorites-count" id="favCount">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="adoption-hero">
+        <div class="container">
+            <h1 class="hero-title">Find Your Perfect Pet Companion</h1>
+            <p class="hero-subtitle">Browse through our 46 pets waiting for their forever homes in India. Each pet has been health-checked and is ready for adoption.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Search and Filter -->
+        <section class="search-section">
+            <h2 style="margin-bottom: 20px; color: var(--primary);">Find Your Match</h2>
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="petType">Pet Type</label>
+                    <select id="petType">
+                        <option value="">All Pets</option>
+                        <option value="dog">Dogs</option>
+                        <option value="cat">Cats</option>
+                        <option value="rabbit">Rabbits</option>
+                        <option value="parrot">Parrots</option>
+                        <option value="pigeon">Pigeons</option>
+                        <option value="fish">Fish</option>
+                        <option value="turtle">Turtles</option>
+                        <option value="guineapig">Guinea Pigs</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <select id="age">
+                        <option value="">Any Age</option>
+                        <option value="baby">Baby (0-1 year)</option>
+                        <option value="young">Young (1-3 years)</option>
+                        <option value="adult">Adult (3-8 years)</option>
+                        <option value="senior">Senior (8+ years)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="size">Size</label>
+                    <select id="size">
+                        <option value="">Any Size</option>
+                        <option value="small">Small</option>
+                        <option value="medium">Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location (India)</label>
+                    <select id="location">
+                        <option value="">All India</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="kolkata">Kolkata</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="pune">Pune</option>
+                        <option value="ahmedabad">Ahmedabad</option>
+                        <option value="jaipur">Jaipur</option>
+                        <option value="lucknow">Lucknow</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i> Search Pets
+                </button>
+            </form>
+        </section>
+
+        <!-- Adopted Pets This Month Section -->
+        <section class="adopted-pets-section">
+            <h2 class="section-title">Recently Adopted Pets This Month</h2>
+            <div class="adopted-pets-grid" id="adoptedPetsGrid">
+                <!-- Adopted pets will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Pets Grid -->
+        <section class="pets-section">
+            <h2 class="section-title">46 Pets Available for Adoption in India</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: var(--gray);">Click on any pet to view details and start the adoption process</p>
+            
+            <div class="pets-grid" id="petsGrid">
+                <!-- Pets will be loaded here by JavaScript -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link">4</a>
+                <a href="#" class="page-link">5</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Paws & Homes India</h3>
+                    <p>Making India a better place for pets, one adoption at a time. Connecting loving pets with caring families since 2015.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="adoption.html">Browse Pets</a></li>
+                        <li><a href="how-it-works.html">How Adoption Works</a></li>
+                        <li><a href="favorites.html">Your Favorites</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Pet Street, Mumbai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> india@pawsandhomes.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Paws & Homes India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Adoption Modal -->
+    <div class="modal" id="adoptionModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 id="modalPetName"></h2>
+            
+            <div class="owner-info" id="ownerInfo">
+                <!-- Owner information will be inserted here -->
+            </div>
+            
+            <h3>Start Adoption Process</h3>
+            <form class="adoption-form" id="adoptionForm">
+                <input type="text" id="applicantName" placeholder="Your Full Name" required>
+                <input type="email" id="applicantEmail" placeholder="Email Address" required>
+                <input type="tel" id="applicantPhone" placeholder="Phone Number" required>
+                <input type="text" id="applicantCity" placeholder="Your City in India" required>
+                <textarea id="applicantMessage" placeholder="Tell us about your home, experience with pets, and why you want to adopt..." required></textarea>
+                <button type="submit" class="submit-adoption">Submit Adoption Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+        
+        // 46 LOCAL PET IMAGES - Your own pet photos
+        const petImages = [
+            // Dogs (10 images) - .jpeg extension
+            'images/dogs/dog1.jpeg',
+            'images/dogs/dog2.jpeg', 
+            'images/dogs/dog3.jpeg',
+            'images/dogs/dog4.jpeg',
+            'images/dogs/dog5.jpeg',
+            'images/dogs/dog6.jpeg',
+            'images/dogs/dog7.jpeg',
+            'images/dogs/dog8.jpeg',
+            'images/dogs/dog9.jpeg',
+            'images/dogs/dog10.jpeg',
+            
+            // Cats (10 images) - .jpg extension
+            'images/cats/cat1.jpg',
+            'images/cats/cat2.jpg',
+            'images/cats/cat3.jpg',
+            'images/cats/cat4.jpg',
+            'images/cats/cat5.jpg',
+            'images/cats/cat6.jpg',
+            'images/cats/cat7.jpg',
+            'images/cats/cat8.jpg',
+            'images/cats/cat9.jpg',
+            'images/cats/cat10.jpg',
+            
+            // Rabbits (3 images) - .jpg extension
+            'images/rabbit/rabbit1.jpg',
+            'images/rabbit/rabbit2.jpg',
+            'images/rabbit/rabbit3.jpg',
+            
+            // Parrots (3 images) - .jpg extension
+            'images/birds/parrot1.jpg',
+            'images/birds/parrot2.jpg',
+            'images/birds/parrot3.jpg',
+            
+            // Pigeons (4 images) - .jpg extension
+            'images/birds/pigeon1.jpg',
+            'images/birds/pigeon2.jpg',
+            'images/birds/pigeon3.jpg',
+            'images/birds/pigeon4.jpg',
+            
+            // Fish (5 images) - .jpg extension
+            'images/fishes/fish1.jpg',
+            'images/fishes/fish2.jpg',
+            'images/fishes/fish3.jpg',
+            'images/fishes/fish4.jpg',
+            'images/fishes/fish5.jpg',
+            
+            // Turtles (4 images) - .jpg extension
+            'images/turtles/turtle1.jpg',
+            'images/turtles/turtle2.jpg',
+            'images/turtles/turtle3.jpg',
+            'images/turtles/turtle4.jpg',
+            
+            // Guinea Pigs (4 images) - .jpg extension
+            'images/graindeglig/guineapig1.jpg',
+            'images/graindeglig/guineapig2.jpg',
+            'images/graindeglig/guineapig3.jpg',
+            'images/graindeglig/guineapig4.jpg',
+            
+            // Add 3 more images to reach 46 (using cat images as fallback)
+            'images/cats/cat1.jpg',
+            'images/cats/cat2.jpg',
+            'images/cats/cat3.jpg'
+        ];
+        
+        // Indian cities for 46 pets
+        const indianCities = ['Mumbai', 'Delhi', 'Bangalore', 'Chennai', 'Kolkata', 'Hyderabad', 'Pune', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Chandigarh', 'Goa', 'Nagpur', 'Indore', 'Bhopal'];
+        
+        // 46 Owner information with Indian names and pictures
+        const owners = [
+            { name: 'Rajesh Sharma', phone: '+91 98765 43210', city: 'Mumbai', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'rajesh.sharma@example.com', joined: '2022' },
+            { name: 'Priya Patel', phone: '+91 98765 43211', city: 'Delhi', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'priya.patel@example.com', joined: '2021' },
+            { name: 'Arun Kumar', phone: '+91 98765 43212', city: 'Bangalore', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'arun.kumar@example.com', joined: '2023' },
+            { name: 'Sneha Reddy', phone: '+91 98765 43213', city: 'Chennai', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'sneha.reddy@example.com', joined: '2022' },
+            { name: 'Vikram Singh', phone: '+91 98765 43214', city: 'Kolkata', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'vikram.singh@example.com', joined: '2021' },
+            { name: 'Ananya Das', phone: '+91 98765 43215', city: 'Hyderabad', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'ananya.das@example.com', joined: '2023' },
+            { name: 'Rahul Mehta', phone: '+91 98765 43216', city: 'Pune', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'rahul.mehta@example.com', joined: '2022' },
+            { name: 'Meera Joshi', phone: '+91 98765 43217', city: 'Ahmedabad', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'meera.joshi@example.com', joined: '2021' },
+            { name: 'Karthik Nair', phone: '+91 98765 43218', city: 'Jaipur', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'karthik.nair@example.com', joined: '2023' },
+            { name: 'Pooja Gupta', phone: '+91 98765 43219', city: 'Lucknow', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'pooja.gupta@example.com', joined: '2022' },
+            { name: 'Sanjay Verma', phone: '+91 98765 43220', city: 'Chandigarh', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'sanjay.verma@example.com', joined: '2021' },
+            { name: 'Neha Choudhary', phone: '+91 98765 43221', city: 'Goa', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'neha.choudhary@example.com', joined: '2022' },
+            { name: 'Amit Desai', phone: '+91 98765 43222', city: 'Nagpur', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'amit.desai@example.com', joined: '2023' },
+            { name: 'Swati Iyer', phone: '+91 98765 43223', city: 'Indore', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'swati.iyer@example.com', joined: '2022' },
+            { name: 'Rohan Kapoor', phone: '+91 98765 43224', city: 'Bhopal', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'rohan.kapoor@example.com', joined: '2021' },
+            { name: 'Divya Menon', phone: '+91 98765 43225', city: 'Mumbai', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'divya.menon@example.com', joined: '2023' },
+            { name: 'Vivek Bhatia', phone: '+91 98765 43226', city: 'Delhi', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'vivek.bhatia@example.com', joined: '2022' },
+            { name: 'Kavita Srinivasan', phone: '+91 98765 43227', city: 'Bangalore', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'kavita.srinivasan@example.com', joined: '2021' },
+            { name: 'Harish Pillai', phone: '+91 98765 43228', city: 'Chennai', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'harish.pillai@example.com', joined: '2023' },
+            { name: 'Anjali Roy', phone: '+91 98765 43229', city: 'Kolkata', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'anjali.roy@example.com', joined: '2022' },
+            { name: 'Manoj Tiwari', phone: '+91 98765 43230', city: 'Hyderabad', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'manoj.tiwari@example.com', joined: '2021' },
+            { name: 'Shreya Malhotra', phone: '+91 98765 43231', city: 'Pune', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'shreya.malhotra@example.com', joined: '2023' },
+            { name: 'Deepak Jain', phone: '+91 98765 43232', city: 'Ahmedabad', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'deepak.jain@example.com', joined: '2022' },
+            { name: 'Radhika Venkat', phone: '+91 98765 43233', city: 'Jaipur', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'radhika.venkat@example.com', joined: '2021' },
+            { name: 'Suresh Babu', phone: '+91 98765 43234', city: 'Lucknow', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'suresh.babu@example.com', joined: '2023' },
+            { name: 'Lakshmi Devi', phone: '+91 98765 43235', city: 'Chandigarh', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'lakshmi.devi@example.com', joined: '2022' },
+            { name: 'Gautam Shah', phone: '+91 98765 43236', city: 'Goa', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'gautam.shah@example.com', joined: '2021' },
+            { name: 'Ishita Mehta', phone: '+91 98765 43237', city: 'Nagpur', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'ishita.mehta@example.com', joined: '2023' },
+            { name: 'Prakash Rao', phone: '+91 98765 43238', city: 'Indore', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'prakash.rao@example.com', joined: '2022' },
+            { name: 'Sunita Kumari', phone: '+91 98765 43239', city: 'Bhopal', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'sunita.kumari@example.com', joined: '2021' },
+            { name: 'Ravi Chandra', phone: '+91 98765 43240', city: 'Mumbai', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'ravi.chandra@example.com', joined: '2023' },
+            { name: 'Madhuri Dixit', phone: '+91 98765 43241', city: 'Delhi', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'madhuri.dixit@example.com', joined: '2022' },
+            { name: 'Nikhil Agarwal', phone: '+91 98765 43242', city: 'Bangalore', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'nikhil.agarwal@example.com', joined: '2021' },
+            { name: 'Tanvi Sharma', phone: '+91 98765 43243', city: 'Chennai', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'tanvi.sharma@example.com', joined: '2023' },
+            { name: 'Aditya Pandey', phone: '+91 98765 43244', city: 'Kolkata', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'aditya.pandey@example.com', joined: '2022' },
+            { name: 'Rekha Nair', phone: '+91 98765 43245', city: 'Hyderabad', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'rekha.nair@example.com', joined: '2021' },
+            { name: 'Siddharth Bose', phone: '+91 98765 43246', city: 'Pune', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'siddharth.bose@example.com', joined: '2023' },
+            { name: 'Preeti Kapoor', phone: '+91 98765 43247', city: 'Ahmedabad', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'preeti.kapoor@example.com', joined: '2022' },
+            { name: 'Vijay Kumar', phone: '+91 98765 43248', city: 'Jaipur', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'vijay.kumar@example.com', joined: '2021' },
+            { name: 'Anita Singh', phone: '+91 98765 43249', city: 'Lucknow', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'anita.singh@example.com', joined: '2023' },
+            { name: 'Mohan Lal', phone: '+91 98765 43250', city: 'Chandigarh', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'mohan.lal@example.com', joined: '2022' },
+            { name: 'Chitra Banerjee', phone: '+91 98765 43251', city: 'Goa', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'chitra.banerjee@example.com', joined: '2021' },
+            { name: 'Abhishek Tripathi', phone: '+91 98765 43252', city: 'Nagpur', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', email: 'abhishek.tripathi@example.com', joined: '2023' },
+            { name: 'Sarika Joshi', phone: '+91 98765 43253', city: 'Indore', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', email: 'sarika.joshi@example.com', joined: '2022' },
+            { name: 'Ramesh Iyer', phone: '+91 98765 43254', city: 'Bhopal', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', email: 'ramesh.iyer@example.com', joined: '2021' },
+            { name: 'Kiran Bedi', phone: '+91 98765 43255', city: 'Mumbai', image: 'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=200&h=200&fit=crop&crop=face', email: 'kiran.bedi@example.com', joined: '2023' }
+        ];
+        
+        // 46 Pet breeds (one for each pet)
+        const petBreeds = [
+            // Dogs (10)
+            "Golden Retriever", "German Shepherd", "Labrador Retriever", "Beagle", "Poodle",
+            "Bulldog", "Rottweiler", "Boxer", "Dachshund", "Siberian Husky",
+            
+            // Cats (10)
+            "Persian Cat", "Siamese Cat", "Maine Coon", "Bengal Cat", "Ragdoll",
+            "British Shorthair", "Sphynx", "Abyssinian", "Scottish Fold", "Burmese",
+            
+            // Rabbits (3)
+            "Holland Lop Rabbit", "Netherland Dwarf Rabbit", "Mini Rex Rabbit",
+            
+            // Parrots (3)
+            "African Grey Parrot", "Macaw Parrot", "Cockatiel Parrot",
+            
+            // Pigeons (4)
+            "Fantail Pigeon", "King Pigeon", "Modena Pigeon", "Racing Homer Pigeon",
+            
+            // Fish (5)
+            "Goldfish", "Betta Fish", "Guppy Fish", "Angelfish", "Discus Fish",
+            
+            // Turtles (4)
+            "Red-Eared Slider Turtle", "Box Turtle", "Painted Turtle", "Mud Turtle",
+            
+            // Guinea Pigs (4)
+            "American Guinea Pig", "Abyssinian Guinea Pig", "Peruvian Guinea Pig", "Teddy Guinea Pig",
+            
+            // Additional 3 pets
+            "Indian Pariah Dog", "Bombay Cat", "Dutch Rabbit"
+        ];
+        
+        // 46 Pet names
+        const petNames = [
+            "Max", "Bella", "Charlie", "Lucy", "Cooper", "Daisy", "Rocky", "Molly", "Buddy", "Luna",
+            "Zeus", "Sophie", "Jack", "Chloe", "Toby", "Bailey", "Maggie", "Duke", "Stella", "Bear",
+            "Oliver", "Lily", "Leo", "Zoe", "Milo", "Ruby", "Oscar", "Penny", "Teddy", "Roxy",
+            "Winston", "Gracie", "Jax", "Ellie", "Murphy", "Rosie", "Kobe", "Mia", "Bruno", "Nala",
+            "Simba", "Coco", "Rex", "Willow", "Thor", "Misty"
+        ];
+        
+        // 46 Pet descriptions
+        const petDescriptions = [
+            "Friendly and playful, loves outdoor activities and great with children.",
+            "Gentle and affectionate, enjoys cuddles and quiet evenings at home.",
+            "Energetic and intelligent, needs regular exercise and mental stimulation.",
+            "Calm and patient, gets along well with other pets in the household.",
+            "Loyal companion, protective of family and excellent guard dog.",
+            "Sweet-natured and adaptable, perfect for first-time pet owners.",
+            "Active and alert, enjoys learning new tricks and commands.",
+            "Independent yet loving, prefers a calm and stable environment.",
+            "Social butterfly, loves meeting new people and making friends.",
+            "Gentle giant, surprisingly delicate despite large size.",
+            "Playful and curious, always exploring new surroundings.",
+            "Affectionate lap pet, enjoys being the center of attention.",
+            "Highly trainable, responds well to positive reinforcement.",
+            "Low maintenance, content with indoor living and regular playtime.",
+            "Vocal companion, loves to communicate with unique sounds.",
+            "Graceful and elegant, moves with surprising agility.",
+            "Great with kids, patient and tolerant of young children.",
+            "Clean and tidy, very particular about personal grooming.",
+            "Adventure-loving, enjoys car rides and new experiences.",
+            "Homebody, prefers familiar surroundings and routines.",
+            "Quick learner, picks up commands and tricks easily.",
+            "Food-motivated, responds well to treat-based training.",
+            "Water-loving, enjoys swimming and playing in water.",
+            "Morning person, most active during early hours.",
+            "Night owl, enjoys late evening walks and playtime.",
+            "Seasoned traveler, adapts well to new environments.",
+            "Apartment-friendly, doesn't require large living spaces.",
+            "Garden lover, enjoys spending time in outdoor spaces.",
+            "Toy enthusiast, loves playing with various pet toys.",
+            "Music lover, seems to enjoy calming background music.",
+            "Social media star, photogenic and camera-friendly.",
+            "Therapy potential, calm demeanor helps reduce stress.",
+            "Exercise partner, great for active individuals or families.",
+            "Senior-friendly, gentle with elderly companions.",
+            "Allergy-friendly breed, minimal shedding.",
+            "Seasonal adaptor, comfortable in various climates.",
+            "Grooming enthusiast, enjoys being brushed and pampered.",
+            "Travel companion, comfortable in carriers and vehicles.",
+            "Multipet friendly, gets along with other animals.",
+            "Quiet companion, rarely barks or makes loud noises.",
+            "Watchful guardian, alert to surroundings and sounds.",
+            "Playful trickster, enjoys interactive games and puzzles.",
+            "Affectionate snuggler, loves bedtime cuddles.",
+            "Independent explorer, confident in new situations.",
+            "Family-oriented, bonds deeply with all family members.",
+            "Health-conscious, regular with eating and sleeping routines."
+        ];
+        
+        // 46 Sample pet data with Indian locations
+        const pets = [
+            // Dogs 1-10
+            { id: 1, name: petNames[0], type: "dog", breed: petBreeds[0], age: "3 years", size: "Large", gender: "Male", location: indianCities[0], ownerId: 0, image: petImages[0], description: petDescriptions[0] },
+            { id: 2, name: petNames[1], type: "dog", breed: petBreeds[1], age: "2 years", size: "Large", gender: "Female", location: indianCities[1], ownerId: 1, image: petImages[1], description: petDescriptions[1] },
+            { id: 3, name: petNames[2], type: "dog", breed: petBreeds[2], age: "4 years", size: "Large", gender: "Male", location: indianCities[2], ownerId: 2, image: petImages[2], description: petDescriptions[2] },
+            { id: 4, name: petNames[3], type: "dog", breed: petBreeds[3], age: "1 year", size: "Medium", gender: "Female", location: indianCities[3], ownerId: 3, image: petImages[3], description: petDescriptions[3] },
+            { id: 5, name: petNames[4], type: "dog", breed: petBreeds[4], age: "5 years", size: "Medium", gender: "Male", location: indianCities[4], ownerId: 4, image: petImages[4], description: petDescriptions[4] },
+            { id: 6, name: petNames[5], type: "dog", breed: petBreeds[5], age: "3 years", size: "Medium", gender: "Female", location: indianCities[5], ownerId: 5, image: petImages[5], description: petDescriptions[5] },
+            { id: 7, name: petNames[6], type: "dog", breed: petBreeds[6], age: "2 years", size: "Large", gender: "Male", location: indianCities[6], ownerId: 6, image: petImages[6], description: petDescriptions[6] },
+            { id: 8, name: petNames[7], type: "dog", breed: petBreeds[7], age: "4 years", size: "Large", gender: "Female", location: indianCities[7], ownerId: 7, image: petImages[7], description: petDescriptions[7] },
+            { id: 9, name: petNames[8], type: "dog", breed: petBreeds[8], age: "6 years", size: "Small", gender: "Male", location: indianCities[8], ownerId: 8, image: petImages[8], description: petDescriptions[8] },
+            { id: 10, name: petNames[9], type: "dog", breed: petBreeds[9], age: "1.5 years", size: "Large", gender: "Female", location: indianCities[9], ownerId: 9, image: petImages[9], description: petDescriptions[9] },
+            
+            // Cats 11-20
+            { id: 11, name: petNames[10], type: "cat", breed: petBreeds[10], age: "3 years", size: "Medium", gender: "Male", location: indianCities[10], ownerId: 10, image: petImages[10], description: petDescriptions[10] },
+            { id: 12, name: petNames[11], type: "cat", breed: petBreeds[11], age: "2 years", size: "Medium", gender: "Female", location: indianCities[11], ownerId: 11, image: petImages[11], description: petDescriptions[11] },
+            { id: 13, name: petNames[12], type: "cat", breed: petBreeds[12], age: "4 years", size: "Large", gender: "Male", location: indianCities[12], ownerId: 12, image: petImages[12], description: petDescriptions[12] },
+            { id: 14, name: petNames[13], type: "cat", breed: petBreeds[13], age: "1 year", size: "Medium", gender: "Female", location: indianCities[13], ownerId: 13, image: petImages[13], description: petDescriptions[13] },
+            { id: 15, name: petNames[14], type: "cat", breed: petBreeds[14], age: "5 years", size: "Large", gender: "Male", location: indianCities[14], ownerId: 14, image: petImages[14], description: petDescriptions[14] },
+            { id: 16, name: petNames[15], type: "cat", breed: petBreeds[15], age: "3 years", size: "Medium", gender: "Female", location: indianCities[0], ownerId: 15, image: petImages[15], description: petDescriptions[15] },
+            { id: 17, name: petNames[16], type: "cat", breed: petBreeds[16], age: "2 years", size: "Small", gender: "Male", location: indianCities[1], ownerId: 16, image: petImages[16], description: petDescriptions[16] },
+            { id: 18, name: petNames[17], type: "cat", breed: petBreeds[17], age: "4 years", size: "Medium", gender: "Female", location: indianCities[2], ownerId: 17, image: petImages[17], description: petDescriptions[17] },
+            { id: 19, name: petNames[18], type: "cat", breed: petBreeds[18], age: "6 months", size: "Small", gender: "Male", location: indianCities[3], ownerId: 18, image: petImages[18], description: petDescriptions[18] },
+            { id: 20, name: petNames[19], type: "cat", breed: petBreeds[19], age: "1.5 years", size: "Medium", gender: "Female", location: indianCities[4], ownerId: 19, image: petImages[19], description: petDescriptions[19] },
+            
+            // Rabbits 21-23
+            { id: 21, name: petNames[20], type: "rabbit", breed: petBreeds[20], age: "1 year", size: "Small", gender: "Male", location: indianCities[5], ownerId: 20, image: petImages[20], description: petDescriptions[20] },
+            { id: 22, name: petNames[21], type: "rabbit", breed: petBreeds[21], age: "8 months", size: "Small", gender: "Female", location: indianCities[6], ownerId: 21, image: petImages[21], description: petDescriptions[21] },
+            { id: 23, name: petNames[22], type: "rabbit", breed: petBreeds[22], age: "2 years", size: "Small", gender: "Male", location: indianCities[7], ownerId: 22, image: petImages[22], description: petDescriptions[22] },
+            
+            // Parrots 24-26
+            { id: 24, name: petNames[23], type: "parrot", breed: petBreeds[23], age: "3 years", size: "Medium", gender: "Female", location: indianCities[8], ownerId: 23, image: petImages[23], description: petDescriptions[23] },
+            { id: 25, name: petNames[24], type: "parrot", breed: petBreeds[24], age: "4 years", size: "Large", gender: "Male", location: indianCities[9], ownerId: 24, image: petImages[24], description: petDescriptions[24] },
+            { id: 26, name: petNames[25], type: "parrot", breed: petBreeds[25], age: "2 years", size: "Small", gender: "Female", location: indianCities[10], ownerId: 25, image: petImages[25], description: petDescriptions[25] },
+            
+            // Pigeons 27-30
+            { id: 27, name: petNames[26], type: "pigeon", breed: petBreeds[26], age: "1 year", size: "Small", gender: "Male", location: indianCities[11], ownerId: 26, image: petImages[26], description: petDescriptions[26] },
+            { id: 28, name: petNames[27], type: "pigeon", breed: petBreeds[27], age: "2 years", size: "Small", gender: "Female", location: indianCities[12], ownerId: 27, image: petImages[27], description: petDescriptions[27] },
+            { id: 29, name: petNames[28], type: "pigeon", breed: petBreeds[28], age: "1.5 years", size: "Small", gender: "Male", location: indianCities[13], ownerId: 28, image: petImages[28], description: petDescriptions[28] },
+            { id: 30, name: petNames[29], type: "pigeon", breed: petBreeds[29], age: "3 years", size: "Small", gender: "Female", location: indianCities[14], ownerId: 29, image: petImages[29], description: petDescriptions[29] },
+            
+            // Fish 31-35
+            { id: 31, name: petNames[30], type: "fish", breed: petBreeds[30], age: "8 months", size: "Small", gender: "Male", location: indianCities[0], ownerId: 30, image: petImages[30], description: petDescriptions[30] },
+            { id: 32, name: petNames[31], type: "fish", breed: petBreeds[31], age: "1 year", size: "Small", gender: "Female", location: indianCities[1], ownerId: 31, image: petImages[31], description: petDescriptions[31] },
+            { id: 33, name: petNames[32], type: "fish", breed: petBreeds[32], age: "6 months", size: "Small", gender: "Male", location: indianCities[2], ownerId: 32, image: petImages[32], description: petDescriptions[32] },
+            { id: 34, name: petNames[33], type: "fish", breed: petBreeds[33], age: "2 years", size: "Small", gender: "Female", location: indianCities[3], ownerId: 33, image: petImages[33], description: petDescriptions[33] },
+            { id: 35, name: petNames[34], type: "fish", breed: petBreeds[34], age: "1.5 years", size: "Small", gender: "Male", location: indianCities[4], ownerId: 34, image: petImages[34], description: petDescriptions[34] },
+            
+            // Turtles 36-39
+            { id: 36, name: petNames[35], type: "turtle", breed: petBreeds[35], age: "3 years", size: "Small", gender: "Female", location: indianCities[5], ownerId: 35, image: petImages[35], description: petDescriptions[35] },
+            { id: 37, name: petNames[36], type: "turtle", breed: petBreeds[36], age: "5 years", size: "Small", gender: "Male", location: indianCities[6], ownerId: 36, image: petImages[36], description: petDescriptions[36] },
+            { id: 38, name: petNames[37], type: "turtle", breed: petBreeds[37], age: "2 years", size: "Small", gender: "Female", location: indianCities[7], ownerId: 37, image: petImages[37], description: petDescriptions[37] },
+            { id: 39, name: petNames[38], type: "turtle", breed: petBreeds[38], age: "4 years", size: "Small", gender: "Male", location: indianCities[8], ownerId: 38, image: petImages[38], description: petDescriptions[38] },
+            
+            // Guinea Pigs 40-43
+            { id: 40, name: petNames[39], type: "guineapig", breed: petBreeds[39], age: "1 year", size: "Small", gender: "Female", location: indianCities[9], ownerId: 39, image: petImages[39], description: petDescriptions[39] },
+            { id: 41, name: petNames[40], type: "guineapig", breed: petBreeds[40], age: "8 months", size: "Small", gender: "Male", location: indianCities[10], ownerId: 40, image: petImages[40], description: petDescriptions[40] },
+            { id: 42, name: petNames[41], type: "guineapig", breed: petBreeds[41], age: "1.5 years", size: "Small", gender: "Female", location: indianCities[11], ownerId: 41, image: petImages[41], description: petDescriptions[41] },
+            { id: 43, name: petNames[42], type: "guineapig", breed: petBreeds[42], age: "2 years", size: "Small", gender: "Male", location: indianCities[12], ownerId: 42, image: petImages[42], description: petDescriptions[42] },
+            
+            // Additional 3 pets 44-46
+            { id: 44, name: petNames[43], type: "dog", breed: petBreeds[43], age: "2 years", size: "Medium", gender: "Female", location: indianCities[13], ownerId: 43, image: petImages[43], description: petDescriptions[43] },
+            { id: 45, name: petNames[44], type: "cat", breed: petBreeds[44], age: "3 years", size: "Medium", gender: "Male", location: indianCities[14], ownerId: 44, image: petImages[44], description: petDescriptions[44] },
+            { id: 46, name: petNames[45], type: "rabbit", breed: petBreeds[45], age: "1 year", size: "Small", gender: "Female", location: indianCities[0], ownerId: 45, image: petImages[45], description: petDescriptions[45] }
+        ];
+        
+        // Render pets to the grid
+        const petsGrid = document.getElementById('petsGrid');
+        let currentPetId = null;
+        
+        function renderPets(petsToRender) {
+            petsGrid.innerHTML = '';
+            
+            petsToRender.forEach(pet => {
+                const petCard = document.createElement('div');
+                petCard.className = 'pet-card';
+                petCard.innerHTML = `
+                    <img src="${pet.image}" alt="${pet.name}" class="pet-image">
+                    <div class="pet-info">
+                        <h3 class="pet-name">${pet.name}</h3>
+                        <div class="pet-details">
+                            <span><i class="fas fa-paw"></i> ${pet.breed}</span>
+                            <span><i class="fas fa-clock"></i> ${pet.age}</span>
+                            <span><i class="fas fa-${pet.gender === 'Male' ? 'mars' : 'venus'}"></i> ${pet.gender}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${pet.location}</span>
+                        </div>
+                        <p class="pet-description">${pet.description}</p>
+                        <div class="pet-actions">
+                            <button class="btn btn-adopt adopt-btn" data-id="${pet.id}">Adopt Now</button>
+                            <button class="btn btn-favorite" data-id="${pet.id}">
+                                <i class="far fa-heart"></i> Favorite
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                petsGrid.appendChild(petCard);
+            });
+            
+            // Add event listeners to favorite buttons
+            document.querySelectorAll('.btn-favorite').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const petId = this.getAttribute('data-id');
+                    toggleFavorite(petId);
+                    
+                    // Toggle heart icon
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.innerHTML = '<i class="fas fa-heart"></i> Favorited';
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.innerHTML = '<i class="far fa-heart"></i> Favorite';
+                    }
+                });
+            });
+            
+            // Add event listeners to adopt buttons
+            document.querySelectorAll('.adopt-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const petId = this.getAttribute('data-id');
+                    openAdoptionModal(petId);
+                });
+            });
+        }
+        
+        // Render adopted pets (for the "Adopted Pets This Month" section)
+        function renderAdoptedPets() {
+            const adoptedPetsGrid = document.getElementById('adoptedPetsGrid');
+            adoptedPetsGrid.innerHTML = '';
+            
+            // Get 8 random pets to show as "recently adopted"
+            const adoptedPets = [...pets].sort(() => 0.5 - Math.random()).slice(0, 8);
+            
+            adoptedPets.forEach(pet => {
+                const adoptedPetCard = document.createElement('div');
+                adoptedPetCard.className = 'adopted-pet-card';
+                adoptedPetCard.innerHTML = `
+                    <img src="${pet.image}" alt="${pet.name}" class="adopted-pet-image">
+                    <h4>${pet.name}</h4>
+                    <p><i class="fas fa-paw"></i> ${pet.breed}</p>
+                    <p><small>Adopted from ${pet.location}</small></p>
+                `;
+                
+                adoptedPetsGrid.appendChild(adoptedPetCard);
+            });
+        }
+        
+        // Open adoption modal with pet and owner info
+        function openAdoptionModal(petId) {
+            currentPetId = petId;
+            const pet = pets.find(p => p.id == petId);
+            const owner = owners[pet.ownerId];
+            
+            document.getElementById('modalPetName').textContent = `Adopt ${pet.name} (${pet.breed})`;
+            
+            document.getElementById('ownerInfo').innerHTML = `
+                <img src="${owner.image}" alt="${owner.name}" class="owner-pic">
+                <div>
+                    <h4>Current Owner Information</h4>
+                    <p><strong>Name:</strong> ${owner.name}</p>
+                    <p><strong>Location:</strong> ${owner.city}, India</p>
+                    <p><strong>Phone:</strong> ${owner.phone}</p>
+                    <p><strong>Email:</strong> ${owner.email}</p>
+                    <p><strong>Member Since:</strong> ${owner.joined}</p>
+                </div>
+            `;
+            
+            document.getElementById('adoptionModal').style.display = 'flex';
+        }
+        
+        // Close modal
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('adoptionModal').style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target == document.getElementById('adoptionModal')) {
+                document.getElementById('adoptionModal').style.display = 'none';
+            }
+        });
+        
+        // Handle adoption form submission
+        document.getElementById('adoptionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const applicantName = document.getElementById('applicantName').value;
+            const applicantEmail = document.getElementById('applicantEmail').value;
+            const applicantPhone = document.getElementById('applicantPhone').value;
+            const applicantCity = document.getElementById('applicantCity').value;
+            const applicantMessage = document.getElementById('applicantMessage').value;
+            const pet = pets.find(p => p.id == currentPetId);
+            
+            // In a real application, you would send this data to a server
+            alert(`Thank you, ${applicantName}! Your adoption application for ${pet.name} has been submitted successfully. We will contact you at ${applicantEmail} or ${applicantPhone} within 24 hours.`);
+            
+            // Record adoption for statistics
+            recordAdoption(pet);
+            
+            // Close modal and reset form
+            document.getElementById('adoptionModal').style.display = 'none';
+            this.reset();
+            
+            // Update adopted pets display
+            renderAdoptedPets();
+        });
+        
+        // Initialize with all pets
+        renderPets(pets);
+        renderAdoptedPets();
+        
+        // Filter functionality
+        document.querySelector('.search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const typeFilter = document.getElementById('petType').value;
+            const ageFilter = document.getElementById('age').value;
+            const sizeFilter = document.getElementById('size').value;
+            const locationFilter = document.getElementById('location').value;
+            
+            let filteredPets = pets;
+            
+            if (typeFilter) {
+                filteredPets = filteredPets.filter(pet => pet.type === typeFilter);
+            }
+            
+            if (ageFilter) {
+                filteredPets = filteredPets.filter(pet => {
+                    if (ageFilter === 'baby') return pet.age.includes('month') || pet.age === '1 year';
+                    if (ageFilter === 'young') return pet.age.includes('2') || pet.age.includes('3');
+                    if (ageFilter === 'adult') return pet.age.includes('4') || pet.age.includes('5') || pet.age.includes('6') || pet.age.includes('7') || pet.age.includes('8');
+                    if (ageFilter === 'senior') return pet.age.includes('9') || pet.age.includes('10') || pet.age.includes('11') || pet.age.includes('12');
+                    return true;
+                });
+            }
+            
+            if (sizeFilter) {
+                filteredPets = filteredPets.filter(pet => pet.size.toLowerCase() === sizeFilter);
+            }
+            
+            if (locationFilter) {
+                filteredPets = filteredPets.filter(pet => pet.location.toLowerCase() === locationFilter.toLowerCase());
+            }
+            
+            renderPets(filteredPets);
+        });
+        
+        // Favorite functionality
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        
+        function toggleFavorite(petId) {
+            const index = favorites.indexOf(petId);
+            if (index === -1) {
+                favorites.push(petId);
+            } else {
+                favorites.splice(index, 1);
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavoriteCount();
+        }
+        
+        function updateFavoriteCount() {
+            const favCount = document.getElementById('favCount');
+            favCount.textContent = favorites.length;
+        }
+        
+        // Record adoption
+        function recordAdoption(pet) {
+            let adoptedPets = JSON.parse(localStorage.getItem('adoptedPets')) || [];
+            adoptedPets.push({
+                id: pet.id,
+                name: pet.name,
+                breed: pet.breed,
+                image: pet.image,
+                location: pet.location,
+                adoptedDate: new Date().toLocaleDateString()
+            });
+            
+            localStorage.setItem('adoptedPets', JSON.stringify(adoptedPets));
+        }
+        
+        // Initialize favorite count
+        updateFavoriteCount();
+    </script>
+</body>
+</html>

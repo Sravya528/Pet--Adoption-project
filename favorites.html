@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites | Paws & Homes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #ff7e5f;
+            --accent: #6bbf8c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Navigation */
+        .header-nav {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 1.6rem;
+            font-weight: 700;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+            animation: underline 0.3s ease;
+        }
+        
+        @keyframes underline {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        .favorites-count {
+            background: var(--secondary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+        
+        /* Hero Section */
+        .favorites-hero {
+            background: linear-gradient(135deg, rgba(107, 191, 140, 0.9) 0%, rgba(107, 191, 140, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            animation: fadeIn 1s ease;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: slideUp 0.8s ease 0.2s both;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            animation: slideUp 0.8s ease 0.4s both;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .empty-icon {
+            font-size: 5rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .empty-title {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .empty-text {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Favorites Grid */
+        .favorites-section {
+            padding: 80px 0 120px;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            animation: slideUp 0.8s ease 0.6s both;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+            animation: fadeIn 1s ease 0.8s both;
+        }
+        
+        .favorite-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 0.6s ease forwards;
+        }
+        
+        @keyframes cardAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .favorite-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .remove-favorite {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            color: var(--secondary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .remove-favorite:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .pet-image-container {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .pet-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .favorite-card:hover .pet-image {
+            transform: scale(1.1);
+        }
+        
+        .pet-info {
+            padding: 25px;
+        }
+        
+        .pet-name {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .pet-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+        
+        .pet-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .pet-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .pet-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            font-size: 0.95rem;
+        }
+        
+        .btn-adopt {
+            background: linear-gradient(135deg, var(--accent) 0%, #5aa877 100%);
+            color: white;
+        }
+        
+        .btn-adopt:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(107, 191, 140, 0.3);
+        }
+        
+        /* Clear All Button */
+        .clear-all {
+            text-align: center;
+            margin-top: 50px;
+            animation: fadeIn 1s ease 1s both;
+        }
+        
+        .clear-btn {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .clear-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 126, 95, 0.2);
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Pet Details Modal */
+        .pet-details-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .pet-modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.5s ease;
+        }
+        
+        .close-pet-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+        
+        .close-pet-modal:hover {
+            transform: scale(1.1);
+        }
+        
+        .pet-modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 40px;
+        }
+        
+        .pet-modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        .pet-modal-info h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .pet-modal-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .pet-modal-detail-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .pet-modal-detail-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .pet-modal-description {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-link {
+                padding: 15px 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .empty-title {
+                font-size: 2rem;
+            }
+            
+            .pet-modal-body {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .pet-modal-image {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .pet-actions {
+                flex-direction: column;
+            }
+            
+            .pet-modal-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header-nav">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Paws & Homes</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="adoption.html" class="nav-link">Adopt</a></li>
+                    <li><a href="favorites.html" class="nav-link active">Favorites <span class="favorites-count" id="favCount">0</span></a></li>
+                    <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="favorites-hero">
+        <div class="container">
+            <h1 class="hero-title">My Favorite Pets</h1>
+            <p class="hero-subtitle">All the lovely pets you've saved for later. Compare them side by side and start the adoption process when you're ready!</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h2 class="empty-title">No favorites yet</h2>
+            <p class="empty-text">You haven't added any pets to your favorites yet. Browse our available pets and click the heart icon to save your favorites here.</p>
+            <a href="adoption.html" class="btn" style="background: var(--primary); color: white; padding: 15px 40px; text-decoration: none; border-radius: 50px;">
+                <i class="fas fa-search"></i> Browse Pets
+            </a>
+        </div>
+
+        <!-- Favorites Grid -->
+        <section class="favorites-section" id="favoritesSection">
+            <h2 class="section-title">Your Favorite Companions</h2>
+            <div class="favorites-grid" id="favoritesGrid">
+                <!-- Favorite pets will be loaded here -->
+            </div>
+            
+            <div class="clear-all" id="clearAllSection">
+                <button class="clear-btn" id="clearAllBtn">
+                    <i class="fas fa-trash-alt"></i> Clear All Favorites
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Paws & Homes India</h3>
+                    <p>Making India a better place for pets, one adoption at a time. Connecting loving pets with caring families since 2015.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="adoption.html"><i class="fas fa-chevron-right"></i> Browse Pets</a></li>
+                        <li><a href="how-it-works.html"><i class="fas fa-chevron-right"></i> How Adoption Works</a></li>
+                        <li><a href="favorites.html"><i class="fas fa-chevron-right"></i> Your Favorites</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Pet Street, Mumbai, India</a></li>
+                        <li><a href="tel:+919876543210"><i class="fas fa-phone"></i> +91 98765 43210</a></li>
+                        <li><a href="mailto:india@pawsandhomes.com"><i class="fas fa-envelope"></i> india@pawsandhomes.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Paws & Homes India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pet Details Modal -->
+    <div class="pet-details-modal" id="petDetailsModal">
+        <div class="pet-modal-content">
+            <button class="close-pet-modal" id="closePetModal">&times;</button>
+            <div class="pet-modal-body" id="petModalBody">
+                <!-- Pet details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // Get favorites from localStorage
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        
+        // SAME PET DATA AS ADOPTION.HTML (46 pets)
+        const allPets = [
+            // Dogs 1-10
+            { id: '1', name: "Raja", type: "dog", breed: "Indian Pariah", age: "3 years", size: "Medium", gender: "Male", location: "Mumbai", image: "images/dogs/dog1.jpeg", description: "Loyal Indian street dog, very intelligent and adaptable to Indian climate." },
+            { id: '2', name: "Simba", type: "dog", breed: "Rajapalayam", age: "2 years", size: "Large", gender: "Male", location: "Chennai", image: "images/dogs/dog2.jpeg", description: "Beautiful white Indian breed, known for its loyalty and guarding instincts." },
+            { id: '3', name: "Kali", type: "dog", breed: "Mudhol Hound", age: "4 years", size: "Large", gender: "Female", location: "Bangalore", image: "images/dogs/dog3.jpeg", description: "Graceful sighthound from Karnataka, excellent runner and family companion." },
+            { id: '4', name: "Chhotu", type: "dog", breed: "Pug", age: "1 year", size: "Small", gender: "Male", location: "Delhi", image: "images/dogs/dog4.jpeg", description: "Adorable pug with wrinkled face, loves attention and indoor living." },
+            { id: '5', name: "Goldie", type: "dog", breed: "Golden Retriever", age: "5 years", size: "Large", gender: "Female", location: "Kolkata", image: "images/dogs/dog5.jpeg", description: "Gentle and friendly family dog, great with children and other pets." },
+            { id: '6', name: "Sheru", type: "dog", breed: "German Shepherd", age: "3 years", size: "Large", gender: "Male", location: "Hyderabad", image: "images/dogs/dog6.jpeg", description: "Intelligent and protective, excellent guard dog and loyal companion." },
+            { id: '7', name: "Daisy", type: "dog", breed: "Labrador", age: "2 years", size: "Large", gender: "Female", location: "Pune", image: "images/dogs/dog7.jpeg", description: "Energetic and friendly, loves to play fetch and go for walks." },
+            { id: '8', name: "Tyson", type: "dog", breed: "Boxer", age: "4 years", size: "Large", gender: "Male", location: "Ahmedabad", image: "images/dogs/dog8.jpeg", description: "Playful and energetic boxer, great with children and active families." },
+            { id: '9', name: "Roxy", type: "dog", breed: "Dachshund", age: "6 years", size: "Small", gender: "Female", location: "Jaipur", image: "images/dogs/dog9.jpeg", description: "Curious and brave little dog with a big personality." },
+            { id: '10', name: "Bruno", type: "dog", breed: "Siberian Husky", age: "1.5 years", size: "Large", gender: "Male", location: "Lucknow", image: "images/dogs/dog10.jpeg", description: "Energetic and beautiful husky with striking blue eyes." },
+            
+            // Cats 11-20
+            { id: '11', name: "Mittens", type: "cat", breed: "Persian Cat", age: "3 years", size: "Medium", gender: "Female", location: "Chandigarh", image: "images/cats/cat1.jpg", description: "Beautiful long-haired cat with a calm and gentle personality." },
+            { id: '12', name: "Leo", type: "cat", breed: "Siamese Cat", age: "2 years", size: "Medium", gender: "Male", location: "Goa", image: "images/cats/cat2.jpg", description: "Vocal and intelligent cat with striking blue eyes." },
+            { id: '13', name: "Fluffy", type: "cat", breed: "Maine Coon", age: "4 years", size: "Large", gender: "Male", location: "Nagpur", image: "images/cats/cat3.jpg", description: "Gentle giant with luxurious fur and a friendly disposition." },
+            { id: '14', name: "Shadow", type: "cat", breed: "Bengal Cat", age: "1 year", size: "Medium", gender: "Female", location: "Indore", image: "images/cats/cat4.jpg", description: "Energetic and playful cat with beautiful spotted coat." },
+            { id: '15', name: "Luna", type: "cat", breed: "Ragdoll", age: "5 years", size: "Large", gender: "Female", location: "Bhopal", image: "images/cats/cat5.jpg", description: "Relaxed and affectionate cat that goes limp when held." },
+            { id: '16', name: "Oscar", type: "cat", breed: "British Shorthair", age: "3 years", size: "Medium", gender: "Male", location: "Mumbai", image: "images/cats/cat6.jpg", description: "Calm and easygoing cat with a dense plush coat." },
+            { id: '17', name: "Cleo", type: "cat", breed: "Sphynx", age: "2 years", size: "Medium", gender: "Female", location: "Delhi", image: "images/cats/cat7.jpg", description: "Hairless cat that loves warmth and attention." },
+            { id: '18', name: "Simba", type: "cat", breed: "Abyssinian", age: "4 years", size: "Medium", gender: "Male", location: "Bangalore", image: "images/cats/cat8.jpg", description: "Active and playful cat with a ticked coat pattern." },
+            { id: '19', name: "Milo", type: "cat", breed: "Scottish Fold", age: "6 months", size: "Small", gender: "Male", location: "Chennai", image: "images/cats/cat9.jpg", description: "Adorable cat with folded ears and sweet temperament." },
+            { id: '20', name: "Bella", type: "cat", breed: "Burmese", age: "1.5 years", size: "Medium", gender: "Female", location: "Kolkata", image: "images/cats/cat10.jpg", description: "Social and affectionate cat that loves human company." },
+            
+            // Rabbits 21-23
+            { id: '21', name: "Thumper", type: "rabbit", breed: "Holland Lop Rabbit", age: "1 year", size: "Small", gender: "Male", location: "Hyderabad", image: "images/rabbit/rabbit1.jpg", description: "Adorable lop-eared rabbit with a gentle nature." },
+            { id: '22', name: "Bunny", type: "rabbit", breed: "Netherland Dwarf Rabbit", age: "8 months", size: "Small", gender: "Female", location: "Pune", image: "images/rabbit/rabbit2.jpg", description: "Tiny and cute rabbit with a compact body." },
+            { id: '23', name: "Cottontail", type: "rabbit", breed: "Mini Rex Rabbit", age: "2 years", size: "Small", gender: "Male", location: "Ahmedabad", image: "images/rabbit/rabbit3.jpg", description: "Soft velvet-furred rabbit with gentle personality." },
+            
+            // Parrots 24-26
+            { id: '24', name: "Rio", type: "parrot", breed: "African Grey Parrot", age: "3 years", size: "Medium", gender: "Female", location: "Jaipur", image: "images/birds/parrot1.jpg", description: "Highly intelligent parrot with excellent talking ability." },
+            { id: '25', name: "Sunny", type: "parrot", breed: "Macaw Parrot", age: "4 years", size: "Large", gender: "Male", location: "Lucknow", image: "images/birds/parrot2.jpg", description: "Colorful and majestic parrot with strong beak." },
+            { id: '26', name: "Mango", type: "parrot", breed: "Cockatiel Parrot", age: "2 years", size: "Small", gender: "Female", location: "Chandigarh", image: "images/birds/parrot3.jpg", description: "Friendly and whistling parrot, great for beginners." },
+            
+            // Pigeons 27-30
+            { id: '27', name: "Sky", type: "pigeon", breed: "Fantail Pigeon", age: "1 year", size: "Small", gender: "Male", location: "Goa", image: "images/birds/pigeon1.jpg", description: "Beautiful pigeon with distinctive fan-shaped tail." },
+            { id: '28', name: "Pearl", type: "pigeon", breed: "King Pigeon", age: "2 years", size: "Small", gender: "Female", location: "Nagpur", image: "images/birds/pigeon2.jpg", description: "Large and gentle pigeon with calm temperament." },
+            { id: '29', name: "Whisper", type: "pigeon", breed: "Modena Pigeon", age: "1.5 years", size: "Small", gender: "Male", location: "Indore", image: "images/birds/pigeon3.jpg", description: "Compact pigeon with rounded body and short beak." },
+            { id: '30', name: "Swift", type: "pigeon", breed: "Racing Homer Pigeon", age: "3 years", size: "Small", gender: "Female", location: "Bhopal", image: "images/birds/pigeon4.jpg", description: "Intelligent pigeon bred for homing and racing." },
+            
+            // Fish 31-35
+            { id: '31', name: "Goldie", type: "fish", breed: "Goldfish", age: "8 months", size: "Small", gender: "Male", location: "Mumbai", image: "images/fishes/fish1.jpg", description: "Classic goldfish with vibrant orange color." },
+            { id: '32', name: "Neptune", type: "fish", breed: "Betta Fish", age: "1 year", size: "Small", gender: "Female", location: "Delhi", image: "images/fishes/fish2.jpg", description: "Colorful betta fish with flowing fins." },
+            { id: '33', name: "Flash", type: "fish", breed: "Guppy Fish", age: "6 months", size: "Small", gender: "Male", location: "Bangalore", image: "images/fishes/fish3.jpg", description: "Small and colorful livebearing fish." },
+            { id: '34', name: "Angel", type: "fish", breed: "Angelfish", age: "2 years", size: "Small", gender: "Female", location: "Chennai", image: "images/fishes/fish4.jpg", description: "Graceful angelfish with triangular body shape." },
+            { id: '35', name: "Spot", type: "fish", breed: "Discus Fish", age: "1.5 years", size: "Small", gender: "Male", location: "Kolkata", image: "images/fishes/fish5.jpg", description: "Round and colorful disc-shaped fish." },
+            
+            // Turtles 36-39
+            { id: '36', name: "Shelly", type: "turtle", breed: "Red-Eared Slider Turtle", age: "3 years", size: "Small", gender: "Female", location: "Hyderabad", image: "images/turtles/turtle1.jpg", description: "Popular pet turtle with distinctive red ear marks." },
+            { id: '37', name: "Rocky", type: "turtle", breed: "Box Turtle", age: "5 years", size: "Small", gender: "Male", location: "Pune", image: "images/turtles/turtle2.jpg", description: "Land turtle with hinged shell for protection." },
+            { id: '38', name: "Splash", type: "turtle", breed: "Painted Turtle", age: "2 years", size: "Small", gender: "Female", location: "Ahmedabad", image: "images/turtles/turtle3.jpg", description: "Colorful turtle with bright shell patterns." },
+            { id: '39', name: "Tank", type: "turtle", breed: "Mud Turtle", age: "4 years", size: "Small", gender: "Male", location: "Jaipur", image: "images/turtles/turtle4.jpg", description: "Small aquatic turtle with dark coloration." },
+            
+            // Guinea Pigs 40-43
+            { id: '40', name: "Ginger", type: "guineapig", breed: "American Guinea Pig", age: "1 year", size: "Small", gender: "Female", location: "Lucknow", image: "images/graindeglig/guineapig1.jpg", description: "Smooth-coated guinea pig with gentle nature." },
+            { id: '41', name: "Coco", type: "guineapig", breed: "Abyssinian Guinea Pig", age: "8 months", size: "Small", gender: "Male", location: "Chandigarh", image: "images/graindeglig/guineapig2.jpg", description: "Guinea pig with unique rosette coat pattern." },
+            { id: '42', name: "Snowy", type: "guineapig", breed: "Peruvian Guinea Pig", age: "1.5 years", size: "Small", gender: "Female", location: "Goa", image: "images/graindeglig/guineapig3.jpg", description: "Long-haired guinea pig with flowing coat." },
+            { id: '43', name: "Peanut", type: "guineapig", breed: "Teddy Guinea Pig", age: "2 years", size: "Small", gender: "Male", location: "Nagpur", image: "images/graindeglig/guineapig4.jpg", description: "Short-haired guinea pig with dense coat." },
+            
+            // Additional pets 44-46
+            { id: '44', name: "Tiger", type: "dog", breed: "Indian Pariah Dog", age: "2 years", size: "Medium", gender: "Female", location: "Indore", image: "images/cats/cat1.jpg", description: "Adaptable Indian street dog, great family pet." },
+            { id: '45', name: "Kuro", type: "cat", breed: "Bombay Cat", age: "3 years", size: "Medium", gender: "Male", location: "Bhopal", image: "images/cats/cat2.jpg", description: "Black cat with copper eyes and sleek coat." },
+            { id: '46', name: "Snowball", type: "rabbit", breed: "Dutch Rabbit", age: "1 year", size: "Small", gender: "Female", location: "Mumbai", image: "images/cats/cat3.jpg", description: "White rabbit with distinctive color pattern." }
+        ];
+        
+        // Get favorite pets
+        const favoritePets = allPets.filter(pet => favorites.includes(pet.id.toString()));
+        
+        // Update favorite count
+        function updateFavoriteCount() {
+            const favCount = document.getElementById('favCount');
+            favCount.textContent = favorites.length;
+        }
+        
+        // Render favorite pets
+        function renderFavorites() {
+            const favoritesGrid = document.getElementById('favoritesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const favoritesSection = document.getElementById('favoritesSection');
+            const clearAllSection = document.getElementById('clearAllSection');
+            
+            if (favoritePets.length === 0) {
+                emptyState.style.display = 'block';
+                favoritesSection.style.display = 'none';
+                clearAllSection.style.display = 'none';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            favoritesSection.style.display = 'block';
+            clearAllSection.style.display = 'block';
+            
+            favoritesGrid.innerHTML = '';
+            
+            favoritePets.forEach((pet, index) => {
+                const card = document.createElement('div');
+                card.className = 'favorite-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <button class="remove-favorite" data-id="${pet.id}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="pet-image-container">
+                        <img src="${pet.image}" alt="${pet.name}" class="pet-image">
+                    </div>
+                    <div class="pet-info">
+                        <h3 class="pet-name">
+                            ${pet.name}
+                            <span style="font-size: 0.9rem; color: var(--gray);">${pet.location}</span>
+                        </h3>
+                        <div class="pet-details">
+                            <span><i class="fas fa-dna"></i> ${pet.breed}</span>
+                            <span><i class="fas fa-birthday-cake"></i> ${pet.age}</span>
+                            <span><i class="fas fa-${pet.gender === 'Male' ? 'mars' : 'venus'}"></i> ${pet.gender}</span>
+                        </div>
+                        <p class="pet-description">${pet.description}</p>
+                        <div class="pet-actions">
+                            <button class="btn btn-adopt adopt-favorite-btn" data-id="${pet.id}" data-name="${pet.name}">
+                                <i class="fas fa-heart"></i> Adopt ${pet.name}
+                            </button>
+                            <button class="btn view-details-btn" style="background: #f8f9fa; color: var(--dark); border: 2px solid #e1e8f0;" data-id="${pet.id}">
+                                <i class="fas fa-info-circle"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                favoritesGrid.appendChild(card);
+            });
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-favorite').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const petId = this.getAttribute('data-id');
+                    removeFavorite(petId);
+                    
+                    // Animation for removal
+                    const card = this.closest('.favorite-card');
+                    card.style.transform = 'scale(0.9)';
+                    card.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        const index = favoritePets.findIndex(pet => pet.id === petId);
+                        if (index !== -1) {
+                            favoritePets.splice(index, 1);
+                        }
+                        renderFavorites();
+                    }, 300);
+                });
+            });
+            
+            // Add event listeners to adopt buttons
+            document.querySelectorAll('.adopt-favorite-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const petId = this.getAttribute('data-id');
+                    const petName = this.getAttribute('data-name');
+                    showNotification(`Adoption sent successfully for ${petName}! We will contact you within 10 minutes.`);
+                });
+            });
+            
+            // Add event listeners to view details buttons
+            document.querySelectorAll('.view-details-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const petId = this.getAttribute('data-id');
+                    showPetDetails(petId);
+                });
+            });
+        }
+        
+        // Show pet details modal
+        function showPetDetails(petId) {
+            const pet = allPets.find(p => p.id.toString() === petId.toString());
+            if (!pet) return;
+            
+            const modalBody = document.getElementById('petModalBody');
+            modalBody.innerHTML = `
+                <div>
+                    <img src="${pet.image}" alt="${pet.name}" class="pet-modal-image">
+                </div>
+                <div class="pet-modal-info">
+                    <h2>${pet.name}</h2>
+                    <div class="pet-modal-details">
+                        <div class="pet-modal-detail-item">
+                            <strong>Breed</strong>
+                            <span>${pet.breed}</span>
+                        </div>
+                        <div class="pet-modal-detail-item">
+                            <strong>Age</strong>
+                            <span>${pet.age}</span>
+                        </div>
+                        <div class="pet-modal-detail-item">
+                            <strong>Size</strong>
+                            <span>${pet.size}</span>
+                        </div>
+                        <div class="pet-modal-detail-item">
+                            <strong>Gender</strong>
+                            <span>${pet.gender}</span>
+                        </div>
+                        <div class="pet-modal-detail-item">
+                            <strong>Type</strong>
+                            <span>${pet.type.charAt(0).toUpperCase() + pet.type.slice(1)}</span>
+                        </div>
+                        <div class="pet-modal-detail-item">
+                            <strong>Location</strong>
+                            <span>${pet.location}, India</span>
+                        </div>
+                    </div>
+                    <div class="pet-modal-description">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;">About ${pet.name}</h3>
+                        <p>${pet.description}</p>
+                    </div>
+                    <button class="btn btn-adopt" style="width: 100%; padding: 15px; font-size: 1.1rem;" onclick="showNotification('Adoption sent successfully for ${pet.name}! We will contact you within 10 minutes.')">
+                        <i class="fas fa-heart"></i> Adopt ${pet.name} Now
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('petDetailsModal').style.display = 'flex';
+        }
+        
+        // Close pet details modal
+        document.getElementById('closePetModal').addEventListener('click', function() {
+            document.getElementById('petDetailsModal').style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        document.getElementById('petDetailsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+        
+        // Remove favorite function
+        function removeFavorite(petId) {
+            const index = favorites.indexOf(petId);
+            if (index !== -1) {
+                favorites.splice(index, 1);
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                updateFavoriteCount();
+                
+                // Show notification
+                showNotification(`${allPets.find(p => p.id.toString() === petId.toString())?.name} removed from favorites`);
+            }
+        }
+        
+        // Clear all favorites
+        document.getElementById('clearAllBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to remove all pets from your favorites?')) {
+                favorites = [];
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                favoritePets.length = 0;
+                updateFavoriteCount();
+                renderFavorites();
+                showNotification('All favorites cleared');
+            }
+        });
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--secondary);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideInRight 0.5s ease;
+            `;
+            notification.innerHTML = `<strong>${message}</strong>`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease forwards';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+        
+        // Initial render
+        updateFavoriteCount();
+        renderFavorites();
+        
+        // Add CSS for notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            
+            @keyframes slideUp {
+                from { transform: translateY(30px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

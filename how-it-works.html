@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Adoption Works | Paws & Homes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #ff7e5f;
+            --accent: #6bbf8c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Navigation */
+        .header-nav {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 1.6rem;
+            font-weight: 700;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+            animation: underline 0.3s ease;
+        }
+        
+        @keyframes underline {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        .favorites-count {
+            background: var(--secondary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+        
+        /* Hero Section */
+        .process-hero {
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.9) 0%, rgba(74, 111, 165, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            animation: fadeIn 1s ease;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: slideUp 0.8s ease 0.2s both;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            animation: slideUp 0.8s ease 0.4s both;
+        }
+        
+        /* Process Steps */
+        .process-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            transform: translateX(-50%);
+            animation: drawLine 2s ease 0.5s forwards;
+            opacity: 0;
+        }
+        
+        @keyframes drawLine {
+            to { opacity: 0.3; }
+        }
+        
+        .process-step {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 80px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: stepAppear 0.8s ease forwards;
+        }
+        
+        @keyframes stepAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .step-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(74, 111, 165, 0.3);
+        }
+        
+        .step-content {
+            width: 45%;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .process-step:nth-child(odd) .step-content {
+            margin-right: auto;
+            margin-left: 10px;
+        }
+        
+        .process-step:nth-child(even) .step-content {
+            margin-left: auto;
+            margin-right: 10px;
+        }
+        
+        .step-content:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+        
+        .step-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-icon {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+        
+        .step-description {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .step-duration {
+            display: inline-block;
+            background: #f0f7ff;
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .faq-title {
+            color: var(--primary);
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: faqAppear 0.6s ease forwards;
+        }
+        
+        @keyframes faqAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .faq-item:nth-child(1) { animation-delay: 0.1s; }
+        .faq-item:nth-child(2) { animation-delay: 0.2s; }
+        .faq-item:nth-child(3) { animation-delay: 0.3s; }
+        .faq-item:nth-child(4) { animation-delay: 0.4s; }
+        .faq-item:nth-child(5) { animation-delay: 0.5s; }
+        
+        .faq-question {
+            background: #f8f9fa;
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: #f0f7ff;
+        }
+        
+        .faq-question h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        .faq-toggle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: white;
+        }
+        
+        .faq-answer.active {
+            padding: 30px;
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent) 0%, #5aa877 100%);
+            color: white;
+            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 85%);
+        }
+        
+        .cta-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-text {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: var(--accent);
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .process-step {
+                justify-content: flex-start;
+            }
+            
+            .step-number {
+                left: 30px;
+            }
+            
+            .step-content {
+                width: calc(100% - 100px);
+                margin-left: 100px !important;
+                margin-right: 0 !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-link {
+                padding: 15px 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title, .faq-title, .cta-title {
+                font-size: 2.2rem;
+            }
+            
+            .step-content {
+                padding: 30px;
+            }
+            
+            .step-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .step-content {
+                width: calc(100% - 70px);
+                margin-left: 70px !important;
+                padding: 20px;
+            }
+            
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header-nav">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Paws & Homes</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="adoption.html" class="nav-link">Adopt</a></li>
+                    <li><a href="favorites.html" class="nav-link">Favorites <span class="favorites-count" id="favCount">0</span></a></li>
+                    <li><a href="how-it-works.html" class="nav-link active">How It Works</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="process-hero">
+        <div class="container">
+            <h1 class="hero-title">How Pet Adoption Works</h1>
+            <p class="hero-subtitle">Our adoption process is designed to ensure every pet finds the perfect forever home. Here's a step-by-step guide to bringing your new companion home.</p>
+        </div>
+    </section>
+
+    <!-- Process Steps -->
+    <main class="container">
+        <section class="process-section">
+            <h2 class="section-title">Our Adoption Process</h2>
+            
+            <div class="timeline">
+                <!-- Step 1 -->
+                <div class="process-step" style="animation-delay: 0.2s">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">
+                            <i class="fas fa-search step-icon"></i>
+                            Browse Available Pets
+                        </h3>
+                        <p class="step-description">Explore our extensive database of adoptable pets. Use filters to find pets that match your lifestyle, preferences, and location. Save your favorites to compare later.</p>
+                        <span class="step-duration">1-7 days</span>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="process-step" style="animation-delay: 0.4s">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">
+                            <i class="fas fa-file-alt step-icon"></i>
+                            Submit Application
+                        </h3>
+                        <p class="step-description">Fill out our adoption application form. This helps us understand your home environment, experience with pets, and what you're looking for in a companion.</p>
+                        <span class="step-duration">15-30 minutes</span>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="process-step" style="animation-delay: 0.6s">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">
+                            <i class="fas fa-phone-alt step-icon"></i>
+                            Phone Screening
+                        </h3>
+                        <p class="step-description">Our adoption counselors will contact you for a phone interview to discuss your application, answer questions, and ensure we find the best match for both you and the pet.</p>
+                        <span class="step-duration">20-40 minutes</span>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="process-step" style="animation-delay: 0.8s">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">
+                            <i class="fas fa-handshake step-icon"></i>
+                            Meet & Greet
+                        </h3>
+                        <p class="step-description">Meet the pet in person at the shelter or foster home. This is your chance to interact with the pet and see if there's a connection. All family members should attend.</p>
+                        <span class="step-duration">1-2 hours</span>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="process-step" style="animation-delay: 1s">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3 class="step-title">
+                            <i class="fas fa-home step-icon"></i>
+                            Home Visit
+                        </h3>
+                        <p class="step-description">For some adoptions, we conduct a home visit to ensure your home is safe and suitable for the specific pet. We'll provide tips for pet-proofing your space.</p>
+                        <span class="step-duration">45-90 minutes</span>
+                    </div>
+                </div>
+                
+                <!-- Step 6 -->
+                <div class="process-step" style="animation-delay: 1.2s">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3 class="step-title">
+                            <i class="fas fa-check-circle step-icon"></i>
+                            Finalize Adoption
+                        </h3>
+                        <p class="step-description">Complete the adoption paperwork, pay the adoption fee, and receive all medical records. We'll provide you with a starter kit including food, toys, and care instructions.</p>
+                        <span class="step-duration">30-60 minutes</span>
+                    </div>
+                </div>
+                
+                <!-- Step 7 -->
+                <div class="process-step" style="animation-delay: 1.4s">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h3 class="step-title">
+                            <i class="fas fa-hands-helping step-icon"></i>
+                            Post-Adoption Support
+                        </h3>
+                        <p class="step-description">Our relationship doesn't end at adoption. We provide 30 days of free veterinary support, training resources, and lifetime access to our adoption community.</p>
+                        <span class="step-duration">Ongoing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What are the adoption fees?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Adoption fees range from $50 to $300 depending on the pet's age, species, and medical needs. All fees include spay/neuter surgery, vaccinations, microchipping, and a health checkup.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does the adoption process take?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The entire process typically takes 1-2 weeks from application to bringing your pet home. However, some adoptions can be completed in as little as 3 days if all requirements are met quickly.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I return a pet if it doesn't work out?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we have a 30-day trial period. If for any reason the adoption isn't working out, you can return the pet and we'll help you find a better match. Adoption fees are non-refundable but can be applied to another adoption.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What if I have other pets at home?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We require all household pets to be up-to-date on vaccinations. During the meet and greet, we'll help facilitate introductions between your current pets and the potential new addition.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you offer adoption outside of the local area?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we work with transport services for out-of-area adoptions. Additional fees apply for transportation, and we require video home tours instead of in-person visits for distant adoptions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to Start Your Journey?</h2>
+            <p class="cta-text">Now that you know how it works, take the first step toward finding your perfect furry companion.</p>
+            <a href="adoption.html" class="cta-button">
+                <i class="fas fa-paw"></i> Browse Pets Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Paws & Homes</h3>
+                    <p>Making the world a better place, one pet at a time. Connecting loving pets with caring families since 2015.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="adoption.html"><i class="fas fa-chevron-right"></i> Browse Pets</a></li>
+                        <li><a href="how-it-works.html"><i class="fas fa-chevron-right"></i> How Adoption Works</a></li>
+                        <li><a href="favorites.html"><i class="fas fa-chevron-right"></i> Your Favorites</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Pet Street, Animal City</a></li>
+                        <li><a href="tel:5551234567"><i class="fas fa-phone"></i> (555) 123-4567</a></li>
+                        <li><a href="mailto:info@pawsandhomes.com"><i class="fas fa-envelope"></i> info@pawsandhomes.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Paws & Homes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const toggle = this.querySelector('.faq-toggle');
+                
+                // Close other open FAQs
+                document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                    if (otherAnswer !== answer && otherAnswer.classList.contains('active')) {
+                        otherAnswer.classList.remove('active');
+                        otherAnswer.previousElementSibling.querySelector('.faq-toggle').textContent = '+';
+                    }
+                });
+                
+                // Toggle current FAQ
+                answer.classList.toggle('active');
+                toggle.textContent = answer.classList.contains('active') ? '−' : '+';
+            });
+        });
+        
+        // Update favorite count
+        function updateFavoriteCount() {
+            const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            const favCount = document.getElementById('favCount');
+            favCount.textContent = favorites.length;
+        }
+        
+        // Initialize
+        updateFavoriteCount();
+        
+        // Animate steps on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        });
+        
+        document.querySelectorAll('.process-step, .faq-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
